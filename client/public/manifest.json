@@ -1,0 +1,17 @@
+{
+  "name": "KOTAKFOTO — Photobox Online Gratis",
+  "short_name": "KOTAKFOTO",
+  "description": "Website photobox online 100% gratis dengan template viral, animasi cetak, GIF, QR Code, dan Booth Bareng.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF9F2",
+  "theme_color": "#451110",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

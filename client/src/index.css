@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-paper: #FFF9F2;
+  --color-burgundy: #451110;
+  --color-cocoa: #7A4B49;
+  --color-cherry: #C92A2E;
+  --color-blush: #FFD6E0;
+  --color-periwinkle: #C5C6FF;
+  --color-butter: #FAF0CA;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-burgundy);
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+  .font-hand {
+    font-family: var(--font-hand);
+  }
+  .font-mono-code {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Signature Background Patterns from idea/ */
+.bg-notebook-grid {
+  background-color: #FFF9F2;
+  background-image:
+    linear-gradient(to right, rgba(245, 198, 210, 0.42) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 198, 210, 0.42) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-candy-stripe {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #FFF9F2 0px,
+    #FFF9F2 18px,
+    #FFD6E0 18px,
+    #FFD6E0 36px
+  );
+}
+
+.checker-divider {
+  height: 24px;
+  background-image: conic-gradient(
+    #451110 90deg,
+    #FFD6E0 90deg 180deg,
+    #451110 180deg 270deg,
+    #FFD6E0 270deg
+  );
+  background-size: 24px 24px;
+}
+
+/* Scalloped Awning Bottom Edge for Navbar */
+.scallop-edge {
+  position: relative;
+}
+.scallop-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 12px;
+  background-image: radial-gradient(circle at 12px 0, #FFD6E0 11px, transparent 11.5px);
+  background-size: 24px 12px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Motion & Tactile Animations (Phase 4)
+   ========================================================= */
+
+@keyframes shutterFlash {
+  0% { opacity: 0.96; }
+  100% { opacity: 0; }
+}
+.animate-shutter-flash {
+  animation: shutterFlash 380ms ease-out forwards;
+}
+
+@keyframes countPop {
+  0% { transform: scale(0.55); opacity: 0; }
+  35% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-count-pop {
+  animation: countPop 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Darkroom / Polaroid Develop effect on newly captured photos */
+@keyframes darkroomDevelop {
+  0% {
+    filter: brightness(0.18) blur(8px) grayscale(100%) contrast(140%);
+    transform: scale(1.03);
+  }
+  45% {
+    filter: brightness(0.7) blur(3px) grayscale(45%) contrast(115%);
+  }
+  100% {
+    filter: brightness(1) blur(0px) grayscale(0%) contrast(100%);
+    transform: scale(1);
+  }
+}
+.animate-darkroom-develop {
+  animation: darkroomDevelop 750ms ease-out forwards;
+}
+
+/* Stepped Mechanical Thermal Printer Feed */
+@keyframes printerFeed {
+  0% {
+    transform: translateY(-96%);
+    opacity: 0.95;
+  }
+  20% {
+    transform: translateY(-74%);
+  }
+  26% {
+    transform: translateY(-74%);
+  }
+  46% {
+    transform: translateY(-48%);
+  }
+  52% {
+    transform: translateY(-48%);
+  }
+  72% {
+    transform: translateY(-20%);
+  }
+  78% {
+    transform: translateY(-20%);
+  }
+  94% {
+    transform: translateY(3%);
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+.animate-printer-feed {
+  animation: printerFeed 2.2s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+/* Realistic 3D Velvet Pleated Curtain Physics */
+.velvet-pleat {
+  background: linear-gradient(
+    90deg,
+    #190303 0%,
+    #451011 18%,
+    #7A1E21 38%,
+    #92272A 49%,
+    #631618 66%,
+    #2E0809 86%,
+    #140202 100%
+  );
+  box-shadow:
+    inset 0 28px 32px -12px rgba(0, 0, 0, 0.72),
+    inset 0 -36px 40px -10px rgba(0, 0, 0, 0.65);
+}
+
+.velvet-pleat-alt {
+  background: linear-gradient(
+    90deg,
+    #160202 0%,
+    #3B0D0E 20%,
+    #6B1A1C 44%,
+    #862225 56%,
+    #521214 74%,
+    #250606 90%,
+    #120202 100%
+  );
+  box-shadow:
+    inset 0 28px 32px -12px rgba(0, 0, 0, 0.72),
+    inset 0 -36px 40px -10px rgba(0, 0, 0, 0.65);
+}
+
+.brass-rod {
+  background: linear-gradient(
+    180deg,
+    #785322 0%,
+    #E6C47A 26%,
+    #FFF2C6 45%,
+    #B6863E 72%,
+    #5C3C14 100%
+  );
+}
+
+@keyframes velvetPartLeft {
+  0% {
+    transform: translateX(0%) scaleX(1) skewY(0deg);
+  }
+  30% {
+    transform: translateX(-18%) scaleX(0.86) skewY(2.2deg);
+  }
+  70% {
+    transform: translateX(-72%) scaleX(0.42) skewY(1.2deg);
+  }
+  100% {
+    transform: translateX(-104%) scaleX(0.28) skewY(0deg);
+  }
+}
+
+@keyframes velvetPartRight {
+  0% {
+    transform: translateX(0%) scaleX(1) skewY(0deg);
+  }
+  30% {
+    transform: translateX(18%) scaleX(0.86) skewY(-2.2deg);
+  }
+  70% {
+    transform: translateX(72%) scaleX(0.42) skewY(-1.2deg);
+  }
+  100% {
+    transform: translateX(104%) scaleX(0.28) skewY(0deg);
+  }
+}
+
+.animate-velvet-left {
+  transform-origin: left top;
+  animation: velvetPartLeft 1150ms cubic-bezier(0.55, 0.05, 0.25, 1) forwards;
+}
+
+.animate-velvet-right {
+  transform-origin: right top;
+  animation: velvetPartRight 1150ms cubic-bezier(0.55, 0.05, 0.25, 1) forwards;
+}
+
+/* Booth Curtain Reveal */
+@keyframes curtainLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-105%); }
+}
+@keyframes curtainRight {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(105%); }
+}
+.animate-curtain-left {
+  animation: curtainLeft 900ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.animate-curtain-right {
+  animation: curtainRight 900ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* Floating Whimsical Doodles */
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+/* Sticker Drop Elastic Pop */
+@keyframes stickerPop {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  65% { transform: translate(-50%, -50%) scale(1.14); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.animate-sticker-pop {
+  animation: stickerPop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-printer-feed,
+  .animate-curtain-left,
+  .animate-curtain-right,
+  .animate-darkroom-develop,
+  .animate-float-gentle,
+  .animate-count-pop,
+  .animate-sticker-pop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Print only the final photostrip cleanly */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-strip,
+  #printable-strip * {
+    visibility: visible !important;
+  }
+  #printable-strip {
+    position: fixed !important;
+    left: 50% !important;
+    top: 0 !important;
+    transform: translateX(-50%) !important;
+    max-height: 100vh !important;
+    width: auto !important;
+    box-shadow: none !important;
+  }
+}

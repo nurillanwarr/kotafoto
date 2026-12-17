@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Production build
+client/dist/
+
+# Runtime user uploads & local data
+server/uploads/*
+!server/uploads/.gitkeep
+server/data/gallery.json
+server/data/frames.json
+
+# Environment & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.log
